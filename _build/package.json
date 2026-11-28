@@ -6,8 +6,9 @@
   "scripts": {
     "build:sprint": "node build.mjs ../sprint-board \"Sprint Board\" \"A drag-and-drop Kanban sprint board built with React and TypeScript.\"",
     "build:triage": "node build.mjs ../bug-triage \"Bug Triage Desk\" \"Paste a server log and get grouped, prioritised issues. Built with React and TypeScript.\"",
-    "build": "npm run build:sprint && npm run build:triage",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "build": "npm run build:sprint && npm run build:triage && npm run build:api",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:api": "node build.mjs ../api-playground \"API Playground\" \"A lightweight Postman-style API client with a built-in mock REST API. Built with React and TypeScript.\""
   },
   "dependencies": {
     "react": "^19.2.0",

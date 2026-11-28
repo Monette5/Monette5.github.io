@@ -14,5 +14,5 @@
     "paths": { "*": ["./node_modules/*", "./node_modules/@types/*"] },
     "typeRoots": ["./node_modules/@types"]
   },
-  "include": ["../sprint-board/src", "../bug-triage/src"]
+  "include": ["../sprint-board/src", "../bug-triage/src", "../api-playground/src"]
 }

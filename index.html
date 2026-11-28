@@ -128,7 +128,7 @@ h2 .n{font-size:22px;color:var(--dim);text-shadow:none;margin-left:10px}
 .earlier li b{color:var(--fg);font-weight:400}
 .earlier li::before{content:"·";position:absolute;left:4px;color:var(--accent)}
 
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .proj h3{margin:14px 0 6px;font:30px/1 var(--display);color:var(--fg)}
 .proj p{margin:0 0 12px;font-size:13px;color:var(--dim)}
 .proj code{color:var(--accent2)}
@@ -144,6 +144,11 @@ h2 .n{font-size:22px;color:var(--dim);text-shadow:none;margin-left:10px}
 .mini-log em{font-style:normal;font:16px/1 var(--display);border:1px solid var(--line);border-left:2px solid;padding:2px 8px;color:var(--dim)}
 .mini-log em::after{content:"";display:inline-block;height:6px;margin-left:10px;background:var(--line);width:60%}
 .mini-log .p1{border-left-color:var(--hot);color:var(--hot)}.mini-log .p2{border-left-color:var(--accent2);color:var(--accent2)}.mini-log .p3{border-left-color:#7fb3c4;color:#7fb3c4}
+.mini-api{display:grid;gap:6px}
+.mini-api>span{display:grid;grid-template-columns:52px 1fr 34px;gap:8px;align-items:center;font:16px/1 var(--display)}
+.mini-api i{height:6px;background:var(--line)}
+.mini-api em{font-style:normal}.mini-api .g{color:var(--accent)}.mini-api .p{color:var(--accent2)}.mini-api .d{color:var(--hot)}
+.mini-api b{font-weight:400;color:var(--accent);border:1px solid currentColor;text-align:center;padding:1px 0}.mini-api b.w{color:var(--accent2)}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .edu .panel h3{margin:0 0 6px;font:24px/1.1 var(--display);color:var(--fg)}
 .edu .panel p{margin:0;font-size:13px;color:var(--dim)}
@@ -363,6 +368,15 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
         <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">regex parsing</span><span class="chip">PHP / JS / Node logs</span><span class="chip">Clipboard API</span></div>
         <div class="proj-links"><a href="bug-triage/">open app →</a><a href="https://github.com/Monette5/Monette5.github.io/tree/main/bug-triage/src" target="_blank" rel="noopener">source on github</a></div>
       </article>
+      <article class="proj panel rv" data-label="react · typescript">
+        <a class="shot" href="api-playground/" aria-label="Open API Playground">
+          <span class="mini-api"><span><em class="g">GET</em><i></i><b>200</b></span><span><em class="p">POST</em><i></i><b>201</b></span><span><em class="p">POST</em><i></i><b class="w">422</b></span><span><em class="d">DELETE</em><i></i><b>204</b></span></span>
+        </a>
+        <h3>API Playground</h3>
+        <p>A lightweight Postman in the browser: query params, headers, JSON body validation, bearer auth, <code>{{variables}}</code>, history and cURL/fetch snippets. It ships with an in-browser mock patient API that returns real 201/204/401/404/422 responses.</p>
+        <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">REST design</span><span class="chip">Fetch API</span><span class="chip">mock server</span></div>
+        <div class="proj-links"><a href="api-playground/">open app →</a><a href="https://github.com/Monette5/Monette5.github.io/tree/main/api-playground/src" target="_blank" rel="noopener">source on github</a></div>
+      </article>
     </div>
   </section>
 
@@ -530,7 +544,7 @@ function closeTerm(){ term.classList.remove('open'); document.body.style.overflo
 $('#termBtn').onclick = openTerm; $('#termClose').onclick = closeTerm;
 term.addEventListener('click', e => { if (e.target === term || e.target === out) input && input.focus(); });
 
-const files = {'sprint-board':1,'bug-triage':1,'cv.pdf':1,'profile.md':1,'skills.json':1,'experience.log':1,'education.log':1,'contact.sh':1,'.secrets':1};
+const files = {'sprint-board':1,'bug-triage':1,'api-playground':1,'cv.pdf':1,'profile.md':1,'skills.json':1,'experience.log':1,'education.log':1,'contact.sh':1,'.secrets':1};
 const cmds = {
   help: () => `<span class="w">available commands</span>
   whoami        who is this person
@@ -571,8 +585,9 @@ and explaining technical problems plainly.
 <span class="d">…plus lecturing, IT tutoring and tech support since 2002. try: goto experience</span>`,
   projects: () => `<span class="w">sprint-board</span>   drag-and-drop Scrum board · React + TS   <a href="sprint-board/">open →</a>
 <span class="w">bug-triage</span>     log parser that ranks production errors   <a href="bug-triage/">open →</a>
+<span class="w">api-playground</span> Postman-style client + mock REST API      <a href="api-playground/">open →</a>
 <span class="d">try: open sprint-board</span>`,
-  open: a => { const p = (a||'').trim(); if (!['sprint-board','bug-triage'].includes(p)) return 'usage: open sprint-board | bug-triage'; setTimeout(()=> location.href = p + '/', 400); return 'launching ' + p + '…'; },
+  open: a => { const p = (a||'').trim(); if (!['sprint-board','bug-triage','api-playground'].includes(p)) return 'usage: open sprint-board | bug-triage | api-playground'; setTimeout(()=> location.href = p + '/', 400); return 'launching ' + p + '…'; },
   education: () => `BSc (Hons) Computing – Software Development, <span class="w">2:1</span>   Open University  2014–17
 HND Computing (Technical Support)                  New College Lanarkshire 2011–14
 MSc Applied Instrumentation and Control            Glasgow Caledonian 2004–05

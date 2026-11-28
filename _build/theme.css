@@ -1,0 +1,46 @@
+/* Shared retro-terminal theme — matches monette5.github.io */
+:root{
+  --bg:#07090a; --panel:#0d1210; --panel2:#111814; --line:#1c2a22; --line2:#2a3b31;
+  --fg:#d6ddd8; --dim:#7d8a82; --accent:#8fbf9f; --accent2:#c9a66b; --hot:#c98a8a; --blue:#7fb3c4; --lilac:#b89ad1;
+  --display:'VT323',ui-monospace,monospace;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 var(--mono)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.12) 2px 3px)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.btn{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:7px 12px;min-height:36px;cursor:pointer;
+  text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.btn:hover{background:var(--accent);color:var(--bg)}
+.btn.ghost{border-color:var(--line2);color:var(--dim)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn.danger{border-color:var(--hot);color:var(--hot)}
+.btn.danger:hover{background:var(--hot);color:var(--bg)}
+.input,select.input,textarea.input{background:var(--panel);border:1px solid var(--line2);padding:8px 10px;min-height:36px;font-size:14px;width:100%}
+.input:focus{border-color:var(--accent);outline:none}
+.topbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px 4vw;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 85%,transparent);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}
+.brand{font:26px/1 var(--display);color:var(--accent);border:0}
+.brand small{font:13px var(--mono);color:var(--dim);margin-left:10px}
+.crumbs{display:flex;gap:14px;font-size:12px}
+.crumbs a{border:0;color:var(--dim)}.crumbs a:hover{color:var(--accent)}
+h1{font:clamp(36px,5vw,52px)/1 var(--display);color:var(--fg);margin:0}
+h1::before{content:"$ ";color:var(--dim)}
+.lede{color:var(--dim);max-width:70ch;margin:8px 0 0}
+.wrap{padding:22px 4vw 60px;max-width:1500px;margin:0 auto}
+.tag{display:inline-block;font-size:11px;border:1px solid currentColor;padding:0 6px;line-height:18px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--accent);color:var(--fg);
+  padding:10px 14px;display:flex;gap:14px;align-items:center;z-index:90;font-size:13px;max-width:92vw}
+.toast button{background:none;border:0;color:var(--accent2);cursor:pointer;text-transform:uppercase;font-size:12px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:80;padding:16px}
+.modal{background:var(--panel);border:1px solid var(--accent);width:min(520px,100%);padding:20px;max-height:90vh;overflow:auto}
+.modal h2{font:30px/1 var(--display);margin:0 0 14px;color:var(--accent)}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--dim)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer.foot{color:var(--dim);font-size:12px;text-align:center;padding:24px 4vw;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

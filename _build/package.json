@@ -1,0 +1,22 @@
+{
+  "name": "monette-portfolio-apps",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling for the React + TypeScript apps on monette5.github.io",
+  "scripts": {
+    "build:sprint": "node build.mjs ../sprint-board \"Sprint Board\" \"A drag-and-drop Kanban sprint board built with React and TypeScript.\"",
+    "build:triage": "node build.mjs ../bug-triage \"Bug Triage Desk\" \"Paste a server log and get grouped, prioritised issues. Built with React and TypeScript.\"",
+    "build": "npm run build:sprint && npm run build:triage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

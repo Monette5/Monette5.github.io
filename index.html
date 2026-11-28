@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0f0a'/><text x='12' y='72' font-family='monospace' font-size='64' fill='%2339ff88'>&gt;_</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0f0a'/><text x='12' y='72' font-family='monospace' font-size='64' fill='%238fbf9f'>&gt;_</text></svg>">
 <style>
 :root{
   --bg:#07090a; --panel:#0d1210; --line:#1c2a22;
@@ -128,6 +128,22 @@ h2 .n{font-size:22px;color:var(--dim);text-shadow:none;margin-left:10px}
 .earlier li b{color:var(--fg);font-weight:400}
 .earlier li::before{content:"·";position:absolute;left:4px;color:var(--accent)}
 
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.proj h3{margin:14px 0 6px;font:30px/1 var(--display);color:var(--fg)}
+.proj p{margin:0 0 12px;font-size:13px;color:var(--dim)}
+.proj code{color:var(--accent2)}
+.proj-links{display:flex;gap:18px;margin-top:14px;font-size:13px}
+.shot{display:block;border:1px solid var(--line);height:130px;background:#050706;padding:12px;transition:border-color .2s}
+.shot:hover{border-color:var(--accent)}
+.mini-board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:100%}
+.mini-board i{height:8px;background:var(--line)}
+.mini-board b{height:22px;border:1px solid var(--line);border-left:2px solid var(--accent);animation:float 4s ease-in-out infinite}
+.mini-board b:nth-of-type(2n){border-left-color:var(--accent2);animation-delay:-1s}.mini-board b:nth-of-type(3n){border-left-color:var(--hot);animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-3px)}}
+.mini-log{display:grid;gap:5px}
+.mini-log em{font-style:normal;font:16px/1 var(--display);border:1px solid var(--line);border-left:2px solid;padding:2px 8px;color:var(--dim)}
+.mini-log em::after{content:"";display:inline-block;height:6px;margin-left:10px;background:var(--line);width:60%}
+.mini-log .p1{border-left-color:var(--hot);color:var(--hot)}.mini-log .p2{border-left-color:var(--accent2);color:var(--accent2)}.mini-log .p3{border-left-color:#7fb3c4;color:#7fb3c4}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .edu .panel h3{margin:0 0 6px;font:24px/1.1 var(--display);color:var(--fg)}
 .edu .panel p{margin:0;font-size:13px;color:var(--dim)}
@@ -169,7 +185,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
 /* print = clean CV */
 @media print{
   body{background:#fff;color:#000;font:10.5pt/1.45 Georgia,serif}
-  .crt::before,.crt::after,#grid,#boot,nav,#term,#matrix,#toast,.cta,.hint,.status,footer,.stats,.bars,.no-print{display:none!important}
+  .crt::before,.crt::after,#grid,#boot,nav,#term,#matrix,#toast,.cta,.hint,.status,footer,.stats,.bars,#projects,.no-print{display:none!important}
   .rv{opacity:1!important;transform:none!important}
   main{max-width:none;padding:0}
   section{padding:12pt 0 0;break-inside:auto}
@@ -206,7 +222,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
 <nav>
   <a class="brand" href="#top">MG://</a>
   <div class="links">
-    <a href="#profile">profile</a><a href="#skills">skills</a><a href="#experience">experience</a><a href="#education">education</a><a href="#contact">contact</a>
+    <a href="#profile">profile</a><a href="#skills">skills</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#education">education</a><a href="#contact">contact</a>
   </div>
   <div class="tools">
     <button class="btn" id="themeBtn" title="Cycle colour theme">theme</button>
@@ -226,7 +242,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
     </div>
     <div class="status"><i></i>Open to fully remote roles across the UK · available immediately</div>
     <div class="cta">
-      <a class="btn" href="#experience" style="border-bottom:1px solid">view experience</a>
+      <a class="btn" href="#projects" style="border-bottom:1px solid">see projects</a>
       <a class="btn" href="Monette-Gordon-CV.pdf" download style="border-bottom:1px solid">download CV (PDF)</a>
     </div>
     <div class="hint">psst — press <kbd>~</kbd> for terminal mode. there may be other secrets.</div>
@@ -326,8 +342,32 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
     </div>
   </section>
 
+  <section id="projects">
+    <h2 class="rv">ls ./projects<span class="n">04</span></h2>
+    <div class="projects">
+      <article class="proj panel rv" data-label="react · typescript">
+        <a class="shot" href="sprint-board/" aria-label="Open Sprint Board">
+          <span class="mini-board"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+        </a>
+        <h3>Sprint Board</h3>
+        <p>A Kanban board for running a Scrum sprint: drag-and-drop between columns, story points, WIP limits, filters, undo, and keyboard moves. State lives in a typed <code>useReducer</code> and persists to localStorage.</p>
+        <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">useReducer</span><span class="chip">HTML5 drag &amp; drop</span><span class="chip">a11y</span></div>
+        <div class="proj-links"><a href="sprint-board/">open app →</a><a href="https://github.com/Monette5/Monette5.github.io/tree/main/sprint-board/src" target="_blank" rel="noopener">source on github</a></div>
+      </article>
+      <article class="proj panel rv" data-label="react · typescript">
+        <a class="shot" href="bug-triage/" aria-label="Open Bug Triage Desk">
+          <span class="mini-log"><em class="p1">P1</em><em class="p2">P2</em><em class="p2">P2</em><em class="p3">P3</em></span>
+        </a>
+        <h3>Bug Triage Desk</h3>
+        <p>Paste a production log and it groups repeat errors by fingerprint (stripping ids, numbers and emails), ranks them by severity × frequency × recency, and exports a ready-made Jira ticket. Built from years of fixing real production defects.</p>
+        <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">regex parsing</span><span class="chip">PHP / JS / Node logs</span><span class="chip">Clipboard API</span></div>
+        <div class="proj-links"><a href="bug-triage/">open app →</a><a href="https://github.com/Monette5/Monette5.github.io/tree/main/bug-triage/src" target="_blank" rel="noopener">source on github</a></div>
+      </article>
+    </div>
+  </section>
+
   <section id="education">
-    <h2 class="rv">cat education.log<span class="n">04</span></h2>
+    <h2 class="rv">cat education.log<span class="n">05</span></h2>
     <div class="edu">
       <div class="panel rv" data-label="2014 – 2017"><h3>BSc (Hons) Computing – Software Development</h3><p>The Open University · <span class="grade">2:1</span><br>Java, software engineering, UI design, data management, and web, mobile &amp; cloud technology.</p></div>
       <div class="panel rv" data-label="2011 – 2014"><h3>HND Computing (Technical Support)</h3><p>New College Lanarkshire · part-time</p></div>
@@ -337,7 +377,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
   </section>
 
   <section id="contact" class="contact">
-    <h2 class="rv" style="display:inline-block">./contact.sh<span class="n">05</span></h2>
+    <h2 class="rv" style="display:inline-block">./contact.sh<span class="n">06</span></h2>
     <p class="big rv">Let's build something.</p>
     <div class="cta rv">
       <a class="btn" href="https://www.linkedin.com/in/monettegordon/" target="_blank" rel="noopener" style="border-bottom:1px solid">linkedin</a>
@@ -490,12 +530,13 @@ function closeTerm(){ term.classList.remove('open'); document.body.style.overflo
 $('#termBtn').onclick = openTerm; $('#termClose').onclick = closeTerm;
 term.addEventListener('click', e => { if (e.target === term || e.target === out) input && input.focus(); });
 
-const files = {'cv.pdf':1,'profile.md':1,'skills.json':1,'experience.log':1,'education.log':1,'contact.sh':1,'.secrets':1};
+const files = {'sprint-board':1,'bug-triage':1,'cv.pdf':1,'profile.md':1,'skills.json':1,'experience.log':1,'education.log':1,'contact.sh':1,'.secrets':1};
 const cmds = {
   help: () => `<span class="w">available commands</span>
   whoami        who is this person
   skills        core stack &amp; tools
   experience    work history  (alias: exp)
+  projects      things I've built
   education     qualifications
   contact       how to reach me
   hire          make a sensible decision
@@ -528,6 +569,10 @@ and explaining technical problems plainly.
 <span class="u">2016–2017</span>  Software Support &amp; Dev       <span class="w">Quintadena Ltd</span>
            C#, VB.NET, SQL, MS Access
 <span class="d">…plus lecturing, IT tutoring and tech support since 2002. try: goto experience</span>`,
+  projects: () => `<span class="w">sprint-board</span>   drag-and-drop Scrum board · React + TS   <a href="sprint-board/">open →</a>
+<span class="w">bug-triage</span>     log parser that ranks production errors   <a href="bug-triage/">open →</a>
+<span class="d">try: open sprint-board</span>`,
+  open: a => { const p = (a||'').trim(); if (!['sprint-board','bug-triage'].includes(p)) return 'usage: open sprint-board | bug-triage'; setTimeout(()=> location.href = p + '/', 400); return 'launching ' + p + '…'; },
   education: () => `BSc (Hons) Computing – Software Development, <span class="w">2:1</span>   Open University  2014–17
 HND Computing (Technical Support)                  New College Lanarkshire 2011–14
 MSc Applied Instrumentation and Control            Glasgow Caledonian 2004–05
@@ -561,7 +606,7 @@ location  Larbert, Scotland (remote UK)`,
   theme: a => { const n = (a||'').trim(); const map = {sage:'', green:'', amber:'amber', dusk:'synth', synth:'synth'};
     if (!(n in map)) return 'usage: theme sage | amber | dusk'; setTheme(map[n]); return 'theme set: ' + n; },
   goto: a => { const s = (a||'').trim().replace('exp','experience').replace(/experienceerience/,'experience'); const el = document.getElementById(s);
-    if (!el) return 'usage: goto profile | skills | experience | education | contact';
+    if (!el) return 'usage: goto profile | skills | experience | projects | education | contact';
     closeTerm(); setTimeout(()=> el.scrollIntoView({behavior:'smooth'}), 60); return ''; },
   download: () => { const a = document.createElement('a'); a.href = 'Monette-Gordon-CV.pdf'; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); return 'downloading Monette-Gordon-CV.pdf…'; },
   matrix: () => { closeTerm(); runMatrix(); return 'wake up, neo…'; },

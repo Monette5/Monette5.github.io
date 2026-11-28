@@ -23,8 +23,3 @@ npm install
 npm run typecheck
 npm run build
 ```
-
-## Uploading to GitHub (web, no command line)
-1. In the repo, click **Add file → Upload files**.
-2. Drag in **everything inside this folder**, including the `sprint-board`, `bug-triage`, `api-playground` and `_build` folders. GitHub keeps the folder structure.
-3. Click **Commit changes**. The site updates in a minute or two.
